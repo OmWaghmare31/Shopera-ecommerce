@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Secrets – never commit real credentials (examples are fine)
+.env
+.env.*
+!.env.example
+
+# Logs / coverage
+*.log
+coverage/

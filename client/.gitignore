@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Secrets – Vite only exposes VITE_* vars, but never commit any .env file
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+
+# Logs
+*.log
