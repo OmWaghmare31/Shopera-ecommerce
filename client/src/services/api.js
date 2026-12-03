@@ -1,11 +1,15 @@
 import axios from 'axios';
 
 /**
- * Shared Axios instance. In development Vite proxies "/api" to the Express
- * server (see vite.config.js). In production set VITE_API_URL.
+ * Shared Axios instance.
+ * - Production (e.g. Vercel): set VITE_API_URL to the deployed API, e.g. https://<your-api>.onrender.com/api
+ * - Local development: falls back to the Express server on port 5000.
+ * VITE_* values are baked into the build and visible in the browser, so never put secrets in them.
  */
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: API_URL,
   timeout: 15000,
 });
 

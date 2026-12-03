@@ -1021,6 +1021,8 @@ describe('15. Security hardening', () => {
     const { default: env } = await import('../config/env.js');
     const good = await raw('/health', { headers: { Origin: env.clientUrl } });
     assert.equal(good.headers.get('access-control-allow-origin'), env.clientUrl);
+    const local = await raw('/health', { headers: { Origin: 'http://localhost:5173' } });
+    assert.equal(local.headers.get('access-control-allow-origin'), 'http://localhost:5173', 'local Vite is always allowed');
     const evil = await raw('/health', { headers: { Origin: 'https://evil.example' } });
     assert.notEqual(evil.headers.get('access-control-allow-origin'), 'https://evil.example');
     assert.notEqual(evil.headers.get('access-control-allow-origin'), '*');

@@ -22,11 +22,19 @@ import { sanitizeBody } from './middleware/sanitizeMiddleware.js';
 
 const app = express();
 
+// Behind a hosting proxy (e.g. Render) trust the first proxy hop, so rate limiting and logs
+// see the real client IP instead of the proxy's.
+if (env.isProduction) app.set('trust proxy', 1);
+
 // --- Security & parsing middleware ---
 app.use(helmet());
 app.use(
   cors({
-    origin: env.clientUrl, // only our React app may call the API from a browser
+    // Only the storefront origin(s) in CLIENT_URL (plus local Vite) may call the API from a browser.
+    // Requests without an Origin header (curl, health checks, server-to-server) are not CORS requests.
+    origin(origin, callback) {
+      callback(null, !origin || env.clientUrls.includes(origin));
+    },
     credentials: true,
   })
 );
